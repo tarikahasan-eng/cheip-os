@@ -4,7 +4,10 @@
 # device-qcom-msm8226. Cheip OS port: devices/motorola-titan.
 pkgname=device-qcom-msm8226
 pkgdesc="Generic device package for Qualcomm MSM8226/MSM8926-based devices"
-pkgver=1
+# pkgver 6: pmbootstrap must prefer this local aport over the stale
+# device-qcom-msm8226 5-r0 still in the pmOS binary repository (that
+# binary has no -nonfree-firmware subpackage, which broke the install).
+pkgver=6
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -35,3 +38,8 @@ nonfree_firmware() {
 	depends="msm-firmware-loader firmware-qcom-adreno-a300"
 	mkdir "$subpkgdir"
 }
+
+sha512sums="
+61b74328466d92d24f4d057aef79658f10505f951afe94c271f5f328afcb8c48cefdcffbc45cb7bc0b66170da17f3b75d1256ac2d68d34f9d5f36fbd7d232949  deviceinfo
+f627d473ccfc01f39ed7b1345c2795af0cd358b4738d202e53fbae07c605d239f9139b034c5a29411bafe368b92a44c756e2bd029246b385d6397f519af8ff7c  modules-initfs
+"
