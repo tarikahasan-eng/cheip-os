@@ -56,7 +56,7 @@ jobs:
       - name: Install (kernel + shell + rootfs)
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          pmbootstrap -y install --zap --password "$PMOS_PASSWORD" || { tail -n 150 "$WORK/log.txt"; exit 1; }
+          pmbootstrap -t 7200 -y install --zap --password "$PMOS_PASSWORD" || { tail -n 150 "$WORK/log.txt"; exit 1; }
           mkdir -p out
           pmbootstrap export out
           ls -la out
