@@ -1,0 +1,67 @@
+{
+  "_": "Install steps for the Motorola Moto G 2014 (titan, XT1063/XT1064/XT1068/XT1069). lk2nd goes to the boot partition, Cheip OS to userdata, both over fastboot. Android is replaced.",
+  "methods": {
+    "emmc": {
+      "name": {
+        "en": "Install to the internal memory (fastboot)",
+        "it": "Installa nella memoria interna (fastboot)"
+      },
+      "summary": {
+        "en": "Replaces Android. lk2nd in the boot partition starts Cheip OS from the userdata partition.",
+        "it": "Sostituisce Android. lk2nd nella partizione boot avvia Cheip OS dalla partizione userdata."
+      },
+      "requirements": {
+        "en": [
+          "Motorola Moto G 2014 (titan): XT1063, XT1064, XT1068 or XT1069. Not the 2014 LTE (thea)",
+          "Bootloader unlocked (fastboot oem device-info; unlocking erases the phone and needs a code from Motorola)",
+          "A USB data cable and fastboot on the computer",
+          "Charge above 50%",
+          "A backup: everything on the phone is erased. Copy modemst1, modemst2, fsg and persist first: they hold the IMEI"
+        ],
+        "it": [
+          "Motorola Moto G 2014 (titan): XT1063, XT1064, XT1068 o XT1069. Non la versione LTE 2014 (thea)",
+          "Bootloader sbloccato (fastboot oem device-info; lo sblocco cancella il telefono e richiede un codice da Motorola)",
+          "Un cavo USB dati e fastboot sul computer",
+          "Carica sopra il 50%",
+          "Un backup: tutto sul telefono viene cancellato. Copia prima modemst1, modemst2, fsg e persist: contengono l'IMEI"
+        ]
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Start fastboot and check the bootloader",
+            "it": "Avvia fastboot e controlla il bootloader"
+          },
+          "body": {
+            "en": "With the phone off, hold Volume Down + Power until the fastboot screen appears. Run fastboot oem device-info and check that Device unlocked is true. If it is false, unlocking with the code from Motorola erases the phone.",
+            "it": "A telefono spento, tieni premuti Volume Giù + Power finché compare la schermata fastboot. Esegui fastboot oem device-info e controlla che Device unlocked sia true. Se è false, lo sblocco con il codice di Motorola cancella il telefono."
+          }
+        },
+        {
+          "title": {
+            "en": "Write lk2nd to the boot partition",
+            "it": "Scrivi lk2nd nella partizione boot"
+          },
+          "body": {
+            "en": "fastboot flash boot lk2nd-msm8226.img. Plain Android bootloaders on this phone need that order: lk2nd first, then the system image.",
+            "it": "fastboot flash boot lk2nd-msm8226.img. Su questo telefono l'ordine conta: prima lk2nd, poi l'immagine di sistema."
+          }
+        },
+        {
+          "title": {
+            "en": "Write Cheip OS to userdata",
+            "it": "Scrivi Cheip OS in userdata"
+          },
+          "body": {
+            "en": "fastboot flash userdata motorola-titan.img. The image is sparse and has the boot and root partitions inside it. Then fastboot reboot and remove the cable: lk2nd starts the kernel from userdata.",
+            "it": "fastboot flash userdata motorola-titan.img. L'immagine è sparse e contiene le partizioni boot e root. Poi fastboot reboot e togli il cavo: lk2nd avvia il kernel da userdata."
+          }
+        }
+      ],
+      "revert": {
+        "en": "Flash the stock Motorola firmware for your model with fastboot, or restore a TWRP backup.",
+        "it": "Scrivi il firmware originale Motorola per il tuo modello con fastboot, oppure ripristina un backup TWRP."
+      }
+    }
+  }
+}

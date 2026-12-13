@@ -1,0 +1,37 @@
+# Reference: <https://postmarketos.org/devicepkg>
+# Generic MSM8226 device package (the one daviewales tested titan with
+# under postmarketOS), shipped here because pmaports no longer carries
+# device-qcom-msm8226. Cheip OS port: devices/motorola-titan.
+pkgname=device-qcom-msm8226
+pkgdesc="Generic device package for Qualcomm MSM8226/MSM8926-based devices"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="armv7"
+options="!check !archcheck"
+depends="
+	linux-postmarketos-qcom-msm8226
+	postmarketos-base
+	soc-qcom-msm8226
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	modules-initfs
+"
+subpackages="$pkgname-nonfree-firmware:nonfree_firmware"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+nonfree_firmware() {
+	pkgdesc="GPU firmware"
+	depends="msm-firmware-loader firmware-qcom-adreno-a300"
+	mkdir "$subpkgdir"
+}

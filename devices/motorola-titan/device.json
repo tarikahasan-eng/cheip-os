@@ -1,0 +1,30 @@
+{
+  "name": "Motorola Moto G (2014)",
+  "codename": "motorola-titan",
+  "arch": "armv7",
+  "pmos_device": "qcom-msm8226",
+  "status": "port",
+  "maintainer": "tarikahasan-eng",
+  "works": [
+    "display",
+    "usb",
+    "storage",
+    "power-key",
+    "volume-keys",
+    "vibration"
+  ],
+  "missing": [
+    "touch",
+    "wifi",
+    "gpu",
+    "audio",
+    "modem",
+    "camera",
+    "sensors",
+    "battery",
+    "sdcard",
+    "suspend"
+  ],
+  "install": "emmc",
+  "notes": "MSM8626 (Snapdragon 400, 4x Cortex-A7 1.2 GHz), 1 GB RAM, Adreno 305, 720x1280. Mainline kernel linux-postmarketos-qcom-msm8226 at v6.16.12-msm8226-u2 (msm8226-mainline), whose tree has the motorola-titan device tree (msm8226-mainline/linux PR #18 by daviewales: simple-framebuffer display, USB SSH, eMMC, power/volume keys, vibrator tested under postmarketOS device-qcom-msm8226). That generic device package is no longer in pmaports, so this folder ships it (device-qcom-msm8226/). lk2nd-msm8226 is custom-built for titan (board-id conflict upstream). Not working yet: the DTS has no MDP panel node (only simple-framebuffer), no Synaptics s2716 touch node, no wcn36xx Wi-Fi or audio yet, so the Cheip shell (which needs DRM/KMS) is next after the panel driver. Tested unit: XT1068 titan_umtsds (rev 0x8400), previously on LineageOS 15.1."
+}
