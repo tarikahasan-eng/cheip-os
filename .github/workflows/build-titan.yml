@@ -52,9 +52,42 @@ jobs:
           sh devices/motorola-titan/build/prepare-aports.sh "$APORTS" "$PWD"
           pmbootstrap config device qcom-msm8226
       - name: Cheip OS packages
+        # pmaports-cheip.sh ends with `pmbootstrap checksum`, whose chroot
+        # copy step broke upstream (2026-12-14). Replicate the script and
+        # set the sha512sums directly instead.
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          sh scripts/pmaports-cheip.sh
+          VER=$(tr -d ' \n' < RELEASE)
+          D="$APORTS/cheip"
+          mkdir -p "$D"
+          rm -rf "$D/cheip-shell" "$D/postmarketos-ui-cheip" "$D/cheip-app-calculator"
+          cp -r packaging/cheip-shell packaging/postmarketos-ui-cheip packaging/cheip-app-calculator "$D/"
+          sed -i "s/^pkgver=.*/pkgver=$VER/" "$D/cheip-shell/APKBUILD" "$D/postmarketos-ui-cheip/APKBUILD"
+          sed -i "s/^_osver=.*/_osver=$VER/" "$D/cheip-app-calculator/APKBUILD"
+          git archive --format=tar.gz --prefix="cheip-os-$VER/" -o "$D/cheip-shell/cheip-os-$VER.tar.gz" HEAD
+          cp "$D/cheip-shell/cheip-os-$VER.tar.gz" "$D/cheip-app-calculator/"
+          cp keys/cheip-os.rsa.pub "$D/postmarketos-ui-cheip/"
+          python3 - <<'PY'
+          import hashlib, os, re
+          D = os.environ["APORTS"] + "/cheip"
+          for pkg in ["cheip-shell", "postmarketos-ui-cheip", "cheip-app-calculator"]:
+              pdir = os.path.join(D, pkg)
+              apk = os.path.join(pdir, "APKBUILD")
+              s = open(apk).read()
+              if pkg == "postmarketos-ui-cheip":
+                  files = ["cheip-os.rsa.pub"]
+              else:
+                  files = [f for f in os.listdir(pdir) if f.startswith("cheip-os-") and f.endswith(".tar.gz")]
+              sums = "".join("%s  %s\n" % (hashlib.sha512(open(os.path.join(pdir, f), 'rb').read()).hexdigest(), f) for f in files)
+              if 'sha512sums="' in s:
+                  s = re.sub(r'sha512sums="[^"]*"', 'sha512sums="\n' + sums.rstrip("\n") + '\n"', s, count=1, flags=re.S)
+              else:
+                  s += '\nsha512sums="\n' + sums.rstrip("\n") + '\n"\n'
+              open(apk, "w").write(s)
+              print("sums set for", pkg, files)
+          PY
+          pmbootstrap config ui cheip
+          pmbootstrap config device qcom-msm8226
       - name: Install (kernel + shell + rootfs)
         run: |
           export PATH="$HOME/.local/bin:$PATH"
