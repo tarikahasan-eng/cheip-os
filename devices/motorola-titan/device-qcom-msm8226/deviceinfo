@@ -18,6 +18,9 @@ deviceinfo_keyboard="false"
 
 # Bootloader related
 deviceinfo_boot_filesystem="ext2"
+# lk2nd's nested partition scan (partition_publish) only understands
+# MBR subpartitions inside userdata; a GPT layout is invisible to it.
+deviceinfo_partition_type="msdos"
 deviceinfo_dtb="msm8226-motorola-titan.dtb"
 deviceinfo_flash_method="fastboot"
 deviceinfo_generate_extlinux_config="true"
