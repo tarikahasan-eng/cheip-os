@@ -22,7 +22,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq git openssl python3 kpartx xz-utils gcc-arm-none-eabi device-tree-compiler
-          git clone --depth 1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git "$HOME/pmbootstrap"
+          # Pinned: pmbootstrap 3.13.0 broke `pmbootstrap checksum` (cp into
+          # chroot fails) on 2026-12-14; 3.12.1 is the last known-good.
+          git clone --depth 1 --branch 3.12.1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git "$HOME/pmbootstrap"
           mkdir -p "$HOME/.local/bin"
           ln -s "$HOME/pmbootstrap/pmbootstrap.py" "$HOME/.local/bin/pmbootstrap"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
